@@ -19,7 +19,7 @@ export const MainLayout = () => {
 
   const navLinkClass = ({ isActive }) =>
     `px-3 py-1.5 rounded text-sm font-medium transition ${
-      isActive ? 'bg-blue-800 text-white' : 'text-blue-100 hover:bg-blue-600'
+      isActive ? 'bg-blue-900 text-white shadow-inner' : 'text-blue-100 hover:bg-blue-600'
     }`;
 
   return (
@@ -27,19 +27,27 @@ export const MainLayout = () => {
       <header className="bg-blue-700 text-white shadow">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-6">
-            <span className="font-bold text-lg tracking-wide">QUẢN LÝ NHÀ TRỌ HÀ ĐÔNG</span>
+            <NavLink to="/" className="flex items-center gap-2">
+              <span className="bg-white text-blue-700 font-extrabold px-2 py-0.5 rounded text-base">
+                SổTrọ
+              </span>
+              <span className="hidden sm:inline text-xs text-blue-100 font-medium">
+                Minh bạch chi phí thuê trọ
+              </span>
+            </NavLink>
+
             <nav className="flex flex-wrap gap-1">
               <NavLink to="/" end className={navLinkClass}>Phòng trống</NavLink>
               {user?.role === 'landlord' && (
                 <>
-                  <NavLink to="/landlord/dashboard" className={navLinkClass}>Dashboard</NavLink>
-                  <NavLink to="/landlord/rooms" className={navLinkClass}>QL Phòng & HĐ</NavLink>
-                  <NavLink to="/landlord/utilities" className={navLinkClass}>Điện nước & Hóa đơn</NavLink>
-                  <NavLink to="/landlord/repairs" className={navLinkClass}>Sửa chữa & Liên hệ</NavLink>
+                  <NavLink to="/landlord/dashboard" className={navLinkClass}>Tổng quan</NavLink>
+                  <NavLink to="/landlord/rooms" className={navLinkClass}>Phòng &amp; Hợp đồng</NavLink>
+                  <NavLink to="/landlord/utilities" className={navLinkClass}>Chốt điện nước</NavLink>
+                  <NavLink to="/landlord/repairs" className={navLinkClass}>Sửa chữa &amp; Hẹn xem</NavLink>
                 </>
               )}
               {user?.role === 'tenant' && (
-                <NavLink to="/tenant/portal" className={navLinkClass}>Phòng của tôi & Hóa đơn</NavLink>
+                <NavLink to="/tenant/portal" className={navLinkClass}>Phòng của tôi &amp; Hóa đơn</NavLink>
               )}
             </nav>
           </div>
@@ -53,7 +61,9 @@ export const MainLayout = () => {
             </button>
             {user ? (
               <div className="flex items-center gap-2">
-                <span className="font-medium">{user.fullName} ({user.role === 'landlord' ? 'Chủ trọ' : 'Người thuê'})</span>
+                <span className="font-medium text-xs sm:text-sm">
+                  {user.fullName} ({user.role === 'landlord' ? 'Chủ trọ' : 'Sinh viên'})
+                </span>
                 <button
                   onClick={() => { logoutUser(); navigate('/login'); }}
                   className="bg-red-600 hover:bg-red-700 px-2.5 py-1 rounded text-xs"
@@ -62,7 +72,7 @@ export const MainLayout = () => {
                 </button>
               </div>
             ) : (
-              <NavLink to="/login" className="bg-white text-blue-700 font-semibold px-3 py-1 rounded text-xs">
+              <NavLink to="/login" className="bg-white text-blue-700 font-semibold px-3 py-1 rounded text-xs hover:bg-blue-50">
                 Đăng nhập
               </NavLink>
             )}
@@ -73,6 +83,10 @@ export const MainLayout = () => {
       <main className="flex-1 max-w-6xl w-full mx-auto p-4">
         <Outlet />
       </main>
+
+      <footer className="border-t border-slate-200 py-3 text-center text-xs text-slate-500">
+        SổTrọ – Nền tảng quản lý phòng trọ quy mô nhỏ &amp; minh bạch hóa đơn • Dự án P-Innovation 2027 (PTIT)
+      </footer>
     </div>
   );
 };
